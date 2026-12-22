@@ -457,7 +457,27 @@ function prepareText(){
 }
 
 </script>
+<script>
+function jarvisSpeak(message) {
+  if (!("speechSynthesis" in window)) {
+    alert("Voice is not supported on this device.");
+    return;
+  }
 
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(message);
+  speech.rate = 0.92;
+  speech.pitch = 0.85;
+  speech.volume = 1;
+
+  window.speechSynthesis.speak(speech);
+}
+
+window.addEventListener("load", () => {
+  jarvisSpeak("Hello. JARVIS system is online. All systems standing by.");
+});
+</script>
 </body>
 
 </html>
