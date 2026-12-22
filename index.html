@@ -464,15 +464,38 @@ function jarvisSpeak(message) {
     return;
   }
 
+  
+function jarvisSpeak(message) {
+  if (!("speechSynthesis" in window)) {
+    alert("Voice is not supported on this device.");
+    return;
+  }
+
   window.speechSynthesis.cancel();
 
   const speech = new SpeechSynthesisUtterance(message);
-  speech.rate = 0.92;
-  speech.pitch = 0.85;
+  const voices = window.speechSynthesis.getVoices();
+
+  const britishVoices = voices.filter(voice =>
+    voice.lang.toLowerCase().startsWith("en-gb")
+  );
+
+  const preferredVoice = britishVoices.find(voice =>
+    /daniel|arthur|oliver|george|male/i.test(voice.name)
+  ) || britishVoices[0];
+
+  speech.lang = "en-GB";
+  if (preferredVoice) {
+    speech.voice = preferredVoice;
+  }
+
+  speech.rate = 0.90;
+  speech.pitch = 0.88;
   speech.volume = 1;
 
   window.speechSynthesis.speak(speech);
 }
+
 
 window.addEventListener("load", () => {
   jarvisSpeak("Hello. JARVIS system is online. All systems standing by.");
