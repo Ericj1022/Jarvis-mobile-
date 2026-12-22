@@ -1,0 +1,463 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>JARVIS AI</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+
+ margin:0;background:#020914;color:#bcefff;
+
+ font-family:Arial,sans-serif;
+
+ background-image:radial-gradient(#12304b 1px,transparent 1px);
+
+ background-size:25px 25px;
+
+}
+
+header{
+
+ padding:20px;border-bottom:1px solid #087dbb;
+
+ display:flex;justify-content:space-between;
+
+ align-items:center;
+
+}
+
+h1{color:#39caff;letter-spacing:4px;margin:0}
+
+.status{color:#36e8ad;font-size:12px}
+
+main{padding:18px;max-width:850px;margin:auto}
+
+.panel{
+
+ border:1px solid #087dbb;
+
+ background:#061525eF;
+
+ border-radius:12px;padding:16px;
+
+ margin-bottom:15px;
+
+ box-shadow:0 0 15px #008cff22;
+
+}
+
+.reactor{
+
+ width:220px;height:220px;border-radius:50%;
+
+ border:5px solid #08aaff;
+
+ margin:20px auto;
+
+ display:flex;align-items:center;
+
+ justify-content:center;flex-direction:column;
+
+ box-shadow:0 0 20px #009dff, inset 0 0 25px #007bff;
+
+ animation:pulse 3s infinite;
+
+}
+
+.reactor strong{font-size:27px;letter-spacing:3px}
+
+@keyframes pulse{
+
+ 50%{box-shadow:0 0 40px #00aaff,inset 0 0 40px #007bff}
+
+}
+
+button{
+
+ background:#062b48;color:#83ddff;
+
+ border:1px solid #078dd0;
+
+ border-radius:8px;padding:13px;
+
+ font-size:15px;cursor:pointer;
+
+}
+
+button:active{background:#075d8d}
+
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+
+input{
+
+ width:100%;background:#020d19;
+
+ color:white;border:1px solid #087dbb;
+
+ padding:14px;border-radius:8px;font-size:16px;
+
+}
+
+#messages{
+
+ min-height:100px;max-height:250px;
+
+ overflow:auto;font-size:14px;line-height:1.6;
+
+}
+
+.user{color:#fff}
+
+.jarvis{color:#53d9ff}
+
+.small{font-size:12px;color:#729db8}
+
+iframe{width:100%;height:350px;border:1px solid #087dbb}
+
+[hidden]{display:none!important}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+ <div>
+
+  <h1>J.A.R.V.I.S.</h1>
+
+  <div class="small">JUST A RATHER VERY INTELLIGENT SYSTEM</div>
+
+ </div>
+
+ <div class="status">● ONLINE</div>
+
+</header>
+
+<main>
+
+ <section class="panel" style="text-align:center">
+
+  <div class="small">PERSONAL AI SYSTEM</div>
+
+  <div class="reactor">
+
+   <strong>JARVIS</strong>
+
+   <div class="small">AWAITING COMMAND</div>
+
+  </div>
+
+  <div id="status">Systems standing by.</div>
+
+  <br>
+
+  <button onclick="listen()">🎙 SPEAK TO JARVIS</button>
+
+ </section>
+
+ <section class="panel">
+
+  <h3>AI COMMUNICATION</h3>
+
+  <div id="messages">
+
+   <div class="jarvis">JARVIS: Good day. How may I assist you?</div>
+
+  </div>
+
+  <form id="chatForm">
+
+   <input id="command" placeholder="Enter a command..." autocomplete="off">
+
+   <br><br>
+
+   <button type="submit">SEND COMMAND ➤</button>
+
+  </form>
+
+ </section>
+
+ <section class="panel">
+
+  <h3>QUICK ACCESS</h3>
+
+  <div class="actions">
+
+   <button onclick="showBrowser()">🌐 Browser</button>
+
+   <button onclick="speak('Voice systems are ready.')">🔊 Voice test</button>
+
+   <button onclick="showEmail()">✉ Email</button>
+
+   <button onclick="showMessages()">💬 Messages</button>
+
+  </div>
+
+ </section>
+
+ <section class="panel" id="browser" hidden>
+
+  <h3>JARVIS WEB BROWSER</h3>
+
+  <input id="webAddress" placeholder="https://example.com">
+
+  <br><br>
+
+  <button onclick="browse()">OPEN WEBSITE</button>
+
+  <p class="small">Some websites block embedded viewing.</p>
+
+  <iframe id="webFrame" title="Website browser"></iframe>
+
+  <button onclick="openExternal()">OPEN IN SAFARI</button>
+
+ </section>
+
+ <section class="panel" id="email" hidden>
+
+  <h3>EMAIL SYSTEM</h3>
+
+  <input id="emailTo" placeholder="Recipient email">
+
+  <br><br>
+
+  <input id="emailSubject" placeholder="Subject">
+
+  <br><br>
+
+  <input id="emailBody" placeholder="Email message">
+
+  <br><br>
+
+  <button onclick="prepareEmail()">PREPARE EMAIL</button>
+
+ </section>
+
+ <section class="panel" id="texts" hidden>
+
+  <h3>MESSAGING SYSTEM</h3>
+
+  <input id="phone" placeholder="Recipient phone number">
+
+  <br><br>
+
+  <input id="textBody" placeholder="Your message">
+
+  <br><br>
+
+  <button onclick="prepareText()">PREPARE TEXT</button>
+
+ </section>
+
+ <section class="panel">
+
+  <h3>SYSTEM INFORMATION</h3>
+
+  <p>Interface: <span class="status">ACTIVE</span></p>
+
+  <p>Voice: <span class="status">AVAILABLE</span></p>
+
+  <p>AI Brain: <span style="color:#ffd36b">NOT CONNECTED</span></p>
+
+  <p class="small">AI integration will be added in the next stage.</p>
+
+ </section>
+
+</main>
+
+<script>
+
+const messages=document.getElementById('messages');
+
+function addMessage(type,text){
+
+ const d=document.createElement('div');
+
+ d.className=type;
+
+ d.textContent=(type==='user'?'YOU: ':'JARVIS: ')+text;
+
+ messages.appendChild(d);
+
+ messages.scrollTop=messages.scrollHeight;
+
+}
+
+function speak(text){
+
+ if(!('speechSynthesis' in window))return;
+
+ speechSynthesis.cancel();
+
+ const u=new SpeechSynthesisUtterance(text);
+
+ u.rate=1;
+
+ speechSynthesis.speak(u);
+
+}
+
+function respond(text){
+
+ const q=text.toLowerCase();
+
+ let answer="I'm currently running in demonstration mode. My AI brain has not been connected yet.";
+
+ if(q.includes('hello')||q.includes('hi'))
+
+ answer="Hello. JARVIS systems are standing by.";
+
+ else if(q.includes('your name'))
+
+ answer="I am JARVIS, your personal AI assistant.";
+
+ else if(q.includes('time'))
+
+ answer="The current time is "+new Date().toLocaleTimeString()+".";
+
+ else if(q.includes('date'))
+
+ answer="Today is "+new Date().toLocaleDateString()+".";
+
+ else if(q.includes('browser'))
+
+ answer="Opening the browser.";
+
+ else if(q.includes('help'))
+
+ answer="I can demonstrate voice, chat, browser and communication controls.";
+
+ addMessage('jarvis',answer);
+
+ speak(answer);
+
+ document.getElementById('status').textContent="Command processed.";
+
+}
+
+document.getElementById('chatForm').onsubmit=e=>{
+
+ e.preventDefault();
+
+ const input=document.getElementById('command');
+
+ const value=input.value.trim();
+
+ if(!value)return;
+
+ addMessage('user',value);
+
+ input.value='';
+
+ respond(value);
+
+};
+
+function listen(){
+
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+ if(!SR){alert('Voice recognition is not supported in this browser.');return;}
+
+ const r=new SR();
+
+ r.lang='en-US';
+
+ r.onstart=()=>document.getElementById('status').textContent="Listening...";
+
+ r.onresult=e=>{
+
+ const t=e.results[0][0].transcript;
+
+ document.getElementById('command').value=t;
+
+ document.getElementById('chatForm').requestSubmit();
+
+ };
+
+ r.onerror=()=>document.getElementById('status').textContent="Voice unavailable.";
+
+ r.onend=()=>document.getElementById('status').textContent="Systems standing by.";
+
+ r.start();
+
+}
+
+function hidePanels(){
+
+ ['browser','email','texts'].forEach(id=>document.getElementById(id).hidden=true);
+
+}
+
+function showBrowser(){hidePanels();document.getElementById('browser').hidden=false;}
+
+function showEmail(){hidePanels();document.getElementById('email').hidden=false;}
+
+function showMessages(){hidePanels();document.getElementById('texts').hidden=false;}
+
+function browse(){
+
+ let url=document.getElementById('webAddress').value.trim();
+
+ if(!/^https?:\/\//i.test(url))url='https://'+url;
+
+ try{new URL(url);document.getElementById('webFrame').src=url;}
+
+ catch(e){alert('Enter a valid website address.');}
+
+}
+
+function openExternal(){
+
+ let url=document.getElementById('webAddress').value.trim();
+
+ if(!/^https?:\/\//i.test(url))url='https://'+url;
+
+ window.open(url,'_blank');
+
+}
+
+function prepareEmail(){
+
+ const to=document.getElementById('emailTo').value;
+
+ const subject=document.getElementById('emailSubject').value;
+
+ const body=document.getElementById('emailBody').value;
+
+ if(!to.includes('@'))return alert('Enter a valid email address.');
+
+ location.href='mailto:'+encodeURIComponent(to)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+
+}
+
+function prepareText(){
+
+ const phone=document.getElementById('phone').value;
+
+ const body=document.getElementById('textBody').value;
+
+ if(!phone||!body)return alert('Enter a number and message.');
+
+ location.href='sms:'+encodeURIComponent(phone)+'&body='+encodeURIComponent(body);
+
+}
+
+</script>
+
+</body>
+
+</html>
