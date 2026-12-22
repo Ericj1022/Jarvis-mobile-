@@ -215,9 +215,7 @@ function speak(text){
  };
 
  // Small delay helps Safari after cancelling speech
- setTimeout(()=>{
-  synth.speak(speech);
- },150);
+ synth.speak(speech);
 }
 
 // Load available voices when the browser provides them
