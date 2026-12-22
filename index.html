@@ -459,32 +459,17 @@ function prepareText(){
 </script>
 <script>
 
+
 function jarvisSpeak(message) {
-  if (!("speechSynthesis" in window)) {
-    alert("Voice is not supported on this device.");
-    return;
-  }
-
-  const synth = window.speechSynthesis;
-  synth.cancel();
-
   const speech = new SpeechSynthesisUtterance(message);
   speech.lang = "en-GB";
-  speech.rate = 0.92;
-  speech.pitch = 0.85;
-  speech.volume = 1;
+  speech.rate = 0.9;
+  speech.pitch = 0.9;
 
-  const voices = synth.getVoices();
-  const britishVoice = voices.find(voice =>
-    voice.lang.toLowerCase() === "en-gb"
-  );
-
-  if (britishVoice) {
-    speech.voice = britishVoice;
-  }
-
-  synth.speak(speech);
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(speech);
 }
+
 
 window.addEventListener("load", () => {
   jarvisSpeak("Hello. JARVIS system is online. All systems standing by.");
